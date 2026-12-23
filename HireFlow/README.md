@@ -1,20 +1,76 @@
 # HireFlow
 
-A small recruitment operations application for the Volopay Product & Tech assignment.
+**AI-powered Recruitment Operations Platform**  
+Built for the Volopay Product & Tech Assignment.
 
-## What it does
-- FastAPI web backend and dashboard
-- SQLite persistence
-- Create, list, update and delete job listings
-- Publish/unpublish jobs
-- MCP tools for Claude: `create_job_listing`, `list_job_listings`, `update_job_listing`, `delete_job_listing`
-- No AI API calls or AI model inside the application
+HireFlow is a lightweight recruitment management application that allows users to manage job listings through a web dashboard or Claude using the Model Context Protocol (MCP).
 
-## Run on Windows
-1. Install Python 3.11 or newer from https://www.python.org/downloads/
-2. Open this folder in VS Code.
-3. Open Terminal > New Terminal.
-4. Run:
+## Live Links
+
+- **Live Application:** https://hireflow-iqru.onrender.com/
+- **MCP Endpoint:** https://hireflow-iqru.onrender.com/mcp
+- **GitHub Repository:** https://github.com/ZahiruddinKhatib/HireFlow
+
+## Features
+
+- FastAPI web backend and dashboard.
+- SQLite database for job listing storage.
+- Create, view, update and delete job listings.
+- Publish and manage job listing statuses.
+- Claude integration through MCP.
+- Four MCP tools:
+  - `create_job_listing`
+  - `list_job_listings`
+  - `update_job_listing`
+  - `delete_job_listing`
+- No AI API calls or AI models inside the application.
+
+## Technology Stack
+
+- Python
+- FastAPI
+- SQLite
+- FastMCP / MCP
+- HTML, CSS and JavaScript
+- Render (deployment)
+
+## Connecting Claude to HireFlow
+
+1. Open Claude.
+2. Navigate to **Plugins** and select **Add custom connector**.
+3. Enter the following details:
+
+   - Name: `HireFlow`
+   - Server URL: `https://hireflow-iqru.onrender.com/mcp`
+
+4. Connect the integration.
+5. Start using HireFlow through Claude.
+
+### Example prompts
+
+Create a job listing:
+
+"Using HireFlow, create a Junior Software Tester position at ABC Technologies in Bengaluru."
+
+List job listings:
+
+"Using HireFlow, show me all saved job listings."
+
+Update a listing:
+
+"Using HireFlow, update job ID 1 and change its status to Published."
+
+Delete a listing:
+
+"Using HireFlow, delete job ID 1."
+
+## Run Locally on Windows
+
+**Requirements:** Python 3.11 or newer.
+
+1. Clone the repository.
+2. Open the project folder in VS Code.
+3. Open Terminal and run:
 
 ```powershell
 python -m venv .venv
@@ -23,14 +79,41 @@ python -m pip install -r requirements.txt
 python -m uvicorn main:app --reload
 ```
 
-5. Open http://127.0.0.1:8000
-6. Health check: http://127.0.0.1:8000/health
-7. MCP endpoint: http://127.0.0.1:8000/mcp
+4. Open the dashboard:
 
-The local MCP endpoint is only reachable from your computer. To connect Claude remotely, deploy the service with a public HTTPS URL and configure Claude's custom connector to use `https://YOUR-DOMAIN/mcp`.
+http://127.0.0.1:8000
 
-## Deployment note
-For production, configure `DATABASE_PATH` to a persistent disk path, such as `/var/data/hireflow.db`, and attach a persistent disk at `/var/data`. Do not use an ephemeral filesystem for SQLite data.
+5. Health check:
 
-## Important
-This is an MVP starter. Before submitting, test all CRUD operations and the MCP connection using Claude's actual connector. A running local dashboard alone does not satisfy the remote MCP requirement.
+http://127.0.0.1:8000/health
+
+6. Local MCP endpoint:
+
+http://127.0.0.1:8000/mcp
+
+## Deployment
+
+The application is deployed on Render using a Python web service.
+
+The deployed service uses the following start command:
+
+```bash
+uvicorn main:app --host 0.0.0.0 --port $PORT
+```
+
+**Storage limitation:** The current Render Free deployment uses an ephemeral filesystem. SQLite records may be lost after restarts or redeployments. For persistent production storage, configure a persistent disk or migrate to a managed database.
+
+## Testing
+
+The following MCP operations were tested successfully using Claude's connected HireFlow integration:
+
+- CREATE — Passed
+- LIST — Passed
+- UPDATE — Passed
+- DELETE — Passed
+
+The application dashboard and live CRUD operations were also verified.
+
+## Project Objective
+
+The objective of HireFlow is to demonstrate how an external AI assistant can interact with a real recruitment management application through MCP, while keeping the application itself independent of AI APIs and models.
