@@ -1,7 +1,21 @@
 from mcp.server.fastmcp import FastMCP
+from mcp.server.transport_security import TransportSecuritySettings
 from database import init_db, list_jobs, create_job, get_job, update_job, delete_job
 
-mcp = FastMCP("HireFlow", stateless_http=True)
+mcp = FastMCP(
+    "HireFlow",
+    stateless_http=True,
+    transport_security=TransportSecuritySettings(
+        allowed_hosts=[
+            "hireflow-iqru.onrender.com",
+            "hireflow-iqru.onrender.com:*",
+            "localhost",
+            "localhost:*",
+            "127.0.0.1",
+            "127.0.0.1:*",
+        ]
+    ),
+)
 
 @mcp.tool()
 def create_job_listing(
