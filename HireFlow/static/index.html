@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HireFlow — Recruitment workspace</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">H</span> HireFlow</div>
+    <p class="nav-label">WORKSPACE</p>
+    <a class="nav active" href="/">▦ &nbsp; Overview</a>
+    <div class="sidebar-note"><strong>Recruit smarter.</strong><br><span>Manage job listings created with Claude.</span></div>
+    <div class="sidebar-bottom">PRODUCT & TECH DEMO<br><b>Volopay Assignment</b></div>
+  </aside>
+  <main class="main">
+    <header><div><p class="eyebrow">RECRUITMENT WORKSPACE</p><h1>Job listings</h1><p class="sub">Create, manage and publish your open roles.</p></div><button class="primary" onclick="openCreate()">＋ Create job</button></header>
+    <section class="stats">
+      <div class="stat"><span>Total jobs</span><strong id="total">0</strong><small>All listings</small></div>
+      <div class="stat"><span>Published</span><strong id="published">0</strong><small>Visible roles</small></div>
+      <div class="stat"><span>Drafts</span><strong id="drafts">0</strong><small>Not yet published</small></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div><h2>All positions</h2><p>Your recruitment pipeline at a glance.</p></div><button class="secondary" onclick="loadJobs()">↻ Refresh</button></div>
+      <div id="jobs" class="jobs"><div class="empty">Loading your jobs…</div></div>
+    </section>
+    <footer>HireFlow · Simple recruitment operations</footer>
+  </main>
+  <div class="modal-backdrop" id="modal">
+    <form class="modal" onsubmit="saveJob(event)">
+      <div class="modal-head"><div><p class="eyebrow">JOB DETAILS</p><h2 id="modalTitle">Create a job</h2></div><button type="button" class="close" onclick="closeModal()">×</button></div>
+      <input type="hidden" id="jobId">
+      <label>Job title<input id="title" required placeholder="QA Automation Engineer"></label>
+      <div class="two"><label>Company<input id="company" required placeholder="TechNova"></label><label>Location<input id="location" required placeholder="Bangalore"></label></div>
+      <div class="two"><label>Experience<input id="experience" placeholder="2 years"></label><label>Salary<input id="salary" placeholder="5–8 LPA"></label></div>
+      <label>Description<textarea id="description" rows="3" placeholder="About this role…"></textarea></label>
+      <label>Responsibilities<textarea id="responsibilities" rows="2" placeholder="Key responsibilities…"></textarea></label>
+      <label>Required skills<input id="skills" placeholder="Python, Selenium, API testing"></label>
+      <label>Status<select id="status"><option>Draft</option><option>Published</option></select></label>
+      <div class="modal-actions"><button type="button" class="secondary" onclick="closeModal()">Cancel</button><button class="primary" type="submit">Save job</button></div>
+    </form>
+  </div>
+  <script src="/static/script.js"></script>
+</body></html>
